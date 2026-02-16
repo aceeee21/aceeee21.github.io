@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>From ace for sao</title>
+     <style>
+      * {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  min-height: 100dvh;
+  perspective: 1000px;
+  font: 1em/1.4 "Poppins", sans-serif;
+  overflow: hidden;
+  color: hsl(180 68% 5%);
+  background-image: radial-gradient(
+      circle farthest-corner at 50% 50%,
+      hsl(187 20% 88%) 30%,
+      hsl(149 20% 94%) 100%
+  );
+}
+
+.book {
+  position: relative;
+  display: flex;
+  margin: auto;
+  width: 42cqmin; /* Increased width */
+  pointer-events: none;
+  transform-style: preserve-3d;
+  transition: translate 1s;
+  translate: calc(min(var(--c), 1) * 50%) 0%;
+  rotate: 1 0 0 30deg;
+}
+
+.page {
+  --thickness: 4;
+  flex: none;
+  display: flex;
+  width: 100%;
+  font-size: 1.5cqmin; /* Slightly increased font size */
+  pointer-events: all;
+  user-select: none;
+  transform-style: preserve-3d;
+  transform-origin: left center;
+  transition: transform 1s,
+      rotate 1s ease-in calc((min(var(--i), var(--c)) - max(var(--i), var(--c))) * 50ms);
+  translate: calc(var(--i) * -100%) 0px 0px;
+  transform: translateZ(calc((var(--c) - var(--i) - 0.5) * calc(var(--thickness) * 0.23cqmin)));
+  rotate: 0 1 0 calc(clamp(0, var(--c) - var(--i), 1) * -180deg);
+}
+
+.front,
+.back {
+  position: relative;
+  flex: none;
+  width: 100%;
+  backface-visibility: hidden;
+  overflow: hidden;
+  background-color: #fff;
+  translate: 0px;
+}
+
+.back {
+  translate: -100% 0;
+  rotate: 0 1 0 180deg;
+}
+
+.book {
+  counter-reset: page -1;
+}
+
+.book a {
+  color: inherit;
+}
+
+.page {
+  box-shadow: 0em 0.5em 1em -0.2em #00000020;
+}
+
+.front,
+.back {
+  display: flex;
+  flex-flow: column wrap;
+  justify-content: space-between;
+  padding: 2em;
+  border: 1px solid #0002;
+}
+
+.front:has(img),
+.back:has(img) {
+  padding: 0;
+}
+
+.front img,
+.back img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.front::after,
+.back::after {
+  position: absolute;
+  bottom: 1em;
+  counter-increment: page;
+  content: counter(page) ".";
+  font-size: 0.8em;
+}
+
+.cover::after {
+  content: "";
+}
+
+.front::after {
+  right: 1em;
+}
+
+.front {
+  background: linear-gradient(to left, #f7f7f7 80%, #eee 100%);
+  border-radius: 0.1em 0.5em 0.5em 0.1em;
+}
+
+.back::after {
+  left: 1em;
+}
+
+.back {
+  background-image: linear-gradient(to right, #f7f7f7 80%, #eee 100%);
+  border-radius: 0.5em 0.1em 0.1em 0.5em;
+}
+
+.cover {
+  background: radial-gradient(
+          circle farthest-corner at 80% 20%,
+          hsl(150 80% 20% / 0.3) 0%,
+          hsl(170 60% 10% / 0.1) 100%
+      ),
+      hsl(231, 32%, 29%) url("./cover.jpg") 50% / cover;
+  color: hsl(0, 100%, 30%); /* Dark red text color for cover page */
+}
+
+h1,
+h2,
+h3 {
+  margin-bottom: 1px;
+  color: hsl(0, 100%, 30%); /* Dark red heading color */
+}
+
+p {
+  margin-top: 1px;
+  margin-bottom: 8px;
+  line-height: 1.4;
+  color: hsl(0, 100%, 30%); /* Dark red text color for paragraphs */
+}
+
+.front,
+.back {
+  padding: 5em;
+  color: hsl(0, 100%, 30%); /* Dark red text color for front and back pages */
+}
+
+.book {
+  width: 50cqmin; /* Slightly increased width */
+}
+
+.page {
+  font-size: 2cqmin; /* Slightly increased font size */
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+.front,
+.back {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 1.5em;
+}
+
+h2 {
+  margin-bottom: 5px;
+}
+
+p {
+  margin-top: 5px;
+  line-height: 1.4;
+}
+
+
+body {
+  margin: 0;
+  display: flex;
+  min-height: 100dvh;
+  perspective: 1000px;
+  font: 5em/1.4 "Poppins", sans-serif;
+  overflow: hidden;
+  color: hsl(180 68% 5%);
+  background: linear-gradient(to right, #f085e0, #ba3daf, #61055e);
+  background-size: 400% 400%;
+  animation: gradientAnimation 8s ease infinite;
+}
+
+@keyframes gradientAnimation {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Emoji Animation */
+.emoji {
+  position: absolute;
+  font-size: 3rem;
+  opacity: 0;
+  animation: floatEmojis 6s ease-in-out infinite;
+}
+
+@keyframes floatEmojis {
+  0% {
+    transform: translateY(100px);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(-100px) rotate(20deg);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(100px);
+    opacity: 1;
+  }
+}
+
+/* Add random timing for each emoji */
+.emoji:nth-child(1) {
+  animation-delay: 0s;
+  left: 10%;
+}
+.emoji:nth-child(2) {
+  animation-delay: 1s;
+  left: 20%;
+}
+.emoji:nth-child(3) {
+  animation-delay: 2s;
+  left: 30%;
+}
+.emoji:nth-child(4) {
+  animation-delay: 3s;
+  left: 40%;
+}
+.emoji:nth-child(5) {
+  animation-delay: 4s;
+  left: 50%;
+}
+.emoji:nth-child(6) {
+  animation-delay: 5s;
+  left: 60%;
+}
+.emoji:nth-child(7) {
+  animation-delay: 6s;
+  left: 70%;
+}
+.emoji:nth-child(8) {
+  animation-delay: 7s;
+  left: 80%;
+}
+.emoji:nth-child(9) {
+  animation-delay: 8s;
+  left: 90%;
+}
+
+
+     </style>
+  </head>
+  <body>
+    <div class="book">
+      <div class="page">
+        <div class="front cover">
+          <h1
+            style="
+              color: rgb(255, 255, 255);
+              text-shadow: 5px 2px 5px rgb(0, 0, 0);
+            "
+          >
+            私の人生の愛する人へのメッセージ 🤍
+          </h1>
+
+          <p
+            style="
+              color: rgb(255, 255, 255);
+              text-shadow: 5px 2px 5px rgb(0, 0, 0);
+            "
+          >
+            2026.<br />From your ace 
+          </p>
+        </div>
+        <div class="back">
+          <h2>私の人生の愛、サオのために ❤️✨</h2>
+
+       <p>
+        </p>
+
+          <p>
+            
+          </p>
+        </div>
+      </div>
+      <!--2nd page-->
+      <div class="page">
+        <div class="front">
+          <h2>警告！
+</h2>
+          <p>
+            愛しい人、ごめんなさい。私はこれをすべて書いてから、翻訳機で翻訳しています。まだ自分で日本語で書くことができません。次の手紙は、できるだけ自分で日本語で書いてみます。おかしな翻訳があれば、遠慮なく聞いてくださいね。愛しています。
+
+          </p>
+        </div>
+        <div class="back">
+          <img src="./1.jpg" alt="Img 1" />
+        </div>
+      </div>
+      <!--3rd page-->
+      <div class="page">
+        <div class="front">
+          <h2>特別な始まり ✨💖</h2>
+          <p>
+            T初めて君に言ったのは、「こんにちは。お邪魔してごめんなさい。助けてほしいの」だった。君はとても優しく、喜んで手を貸してくれた。よかった、あなたに連絡先をお願いしたら、いつものように優しく受けてくれたんだね。あの頃、もし連絡を取らなかったら、今どうなっていたか想像できる？あはは、想像もつかないよ。何ヶ月も話さなかったのに、どういうわけかまた話すきっかけができて、本当にありがとう。時には返事が来るまで何日もかかることもあるけど、今は君は僕の人生で一番大切な人。世界よりも、何よりも君のことが大好きだよ。💖
+          </p>
+        </div>
+        <div class="back">
+          <h2>あなたに恋をしてしまった💫</h2>
+          <p>
+            君と話すのはいつも心地いいよ。転校の話から始まったけど、転校に関わってよかった。そうすれば君と話せるから。でも君の注意を引くのはやっぱり簡単じゃなかったな（笑）。返信まで何日もかかったけど、少なくとも返事はくれるんだね :)。君はとても温かい人だ、僕を温かくしてくれる、他の誰からも感じられない感覚だ。君のユーモアも大好きだ、簡単に僕を笑顔にさせて笑わせてくれる。君に惹かれていることは既に分かっていたけど、あの時ACで君が不良と話をしているのを見て激しく嫉妬した瞬間、初めて君を愛していることに気づいたんだ。友達同士なのに、胸が痛むほど嫉妬したんだ。その時初めて気づいた、君に恋してたんだって。深く深く。君から目が離せない、意識は君に集中し、頭の中は君のことばかり。でも君はまだ特別な気持ちを持ってなかったから、僕はできる限り君に近づこうと努力し続けたんだ :p  🌟
+          </p>
+        </div>
+      </div>
+      <!--4th page-->
+      <div class="page">
+        <div class="front">
+          <h2>あなたの歌💖</h2>
+          <p>
+            私たちがつながるのに役立った多くのことの一つは、あなたが私と共有してくれた歌でした。  私がジングルベルのボイスノートを送ったところから始まりましたね。それから、あなたがマリアとシークレット・オブ・マイ・ハートのカラオケビデオを送ってくれました。
+
+あなたの声が大好きだと言ったときに嘘をついているわけじゃないよ、一日中あなたの歌を聞いていられる、寝ていてもね、はは。  その後、たくさんの曲を送ってくれたね。すぐにお気に入りになったよ。それらを全部一つのプレイリストに入れて、毎回聴いてる。
+
+最近、あまり安全でない曲もあるけど、あなたが曲を共有してくれるのは本当に嬉しいです。影響を受けないといいな、笑。💖
+
+あなたが送ってくれるすべての曲は特別だけど、HYからのあなたへの曲は特別な場所を持っています。  あなたが本当に私のことが好きだと言ったときにその曲を送ってくれて、それを永遠に覚えています。  💕
+
+もう一度お知らせします、愛しています。 💕
+          </p>
+        </div>
+        <div class="back">
+          <img src="./2.jpg" alt="Img 1" />
+        </div>
+      </div>
+      <!--5th page-->
+      <div class="page">
+        <div class="front">
+          <h1>あなたは美しい💖</h1>
+          <p>
+            理解できない、どうして自分が美しくないなんて言えるの？？？？？？それはとても大きな疑問だ。あなたは内面も外面も美しい。とても美しい瞳をしていて、毎日眺めていられる。そしてとても美しい顔立ちだ。魂も美しい。親切で、いつも人を助けようとする。温かい人だ。多くの人があなたに近づこうとするのも当然だ。あなたは圧倒的に美しい。でもそれでも、そういう人たちには気をつけてね。私が嫉妬した？うーん、私はいつもあなたを信じているよ。
+ ✨
+          </p>
+        </div>
+        <div class="back">
+          <h1>君と過ごす毎日 💖</h1>
+          <p>
+            毎日、一日中あなたのことを考えているのを知ってる？あっちでは何してるんだろう、ご飯は食べた？何を食べたの？今日はどうだった？何か困ってることはない？幸せ？疲れてない？大丈夫？元気？あなたのことをずっと考えているの。もし一緒に暮らせたら、きっとすごく幸せだと思う。目を覚ました瞬間から君の姿が見えて、眠りにつく時には君を抱きしめられる。長く一緒にいても退屈させないよ、君を幸せにするために最善を尽くすって約束する。君の幸せは僕にとって本当に大切なんだ。一緒に料理したり、たまには外食したり、家でNetflixを見たり、たまに映画館で映画を見たり。ミニオンズの映画、見に行かない？ 嫌なら無理しなくて大丈夫だよ、はは。桜も好きで、君と一緒に見たいな。花火は好き？ 僕は花火が大好きで、君と一緒に見たいんだ。💕
+          </p>
+        </div>
+      </div>
+      <!--6th page-->
+      <div class="page">
+        <div class="front">
+          <h2>あなたは私の人生を変えた💖</h2>
+          <p>
+            Cご存知の通り、私は人生で多くの人を失ってきました。ある時、生きるべきかどうかもわからなくなるほど、とても辛く、本当に辛く、自分の人生の目的がわからなくなりました。君はいつも、僕はクールで人気者だし、多くの女の子に好かれていると言う。確かに、昔は好意を持ってくれる子もいた。でも僕は彼女たちに対して冷たい態度を取っていたと思う。だから多くの女の子は僕を嫌っているように感じるんだ、はは。冷たい人間という評判がある。でもあなたといると、温かい人間でいられる気がする。あなたのおかげでよく笑うし、一緒にいると幸せを感じる。表には出さないけど、褒められると空を飛べる気分になる。今なら生きる理由があると思う。あなたと人生を共にしたい、一生あなたと一緒にいたい、毎日あなたと笑顔で過ごしたい。うわっ、これを書いてるだけで泣いちゃった。やっぱり私は泣き虫なんだね。 💖✨
+          </p>
+        </div>
+        <div class="back">
+          <h2>いつもあなたのそばに💖</h2>
+          <p>
+            つい最近まで、君が癌かもしれないとか、子供を産めないかもしれないとか、そんな話をたくさんしてきた。愛しい人よ、どうかそんなことは心配しないで。何があっても、僕は決して君を離さない。君は僕の居場所だ。確かに人生は予測できないものだけど、愛しい人よ、僕はいつも君と一緒にいるために最善を尽くす。辛い時も幸せな時も、僕は君のそばにいる。今も、そして永遠に、私はあなたの男です。幸い、検査結果に異常はありませんでした。しかし、たとえ将来何かが起きても、私は常にあなたのそばにいます。だからどうか私から離れるなんて考えないでください。決してあなたを手放さないことを誓います。💕
+          </p>
+        </div>
+      </div>
+      <!--7th page-->
+      <div class="page">
+        <div class="front">
+          <h2>決して離さない❤</h2>
+          <p>
+            もう一度言っておく、絶対に君を手放したりしないから、決して去ろうなんて考えないで、ほんの少しでもそんなこと考えるな。絶対に君を諦めたりしない。
+
+          </p>
+        </div>
+        <div class="back">
+          <h2>私の永遠になってくれませんか？ ❤️</h2>
+          <p>とても素敵な考えがあるんだけど、聞いてくれる？君と僕、ずっと一緒に、一生涯、君を幸せにして、大切にするために最善を尽くすよ。君と年を重ねたい。夜には星空を眺め、昼には手をつないで散歩する。未来がどうなるかはわからないけれど、どんな未来でも君のそばにいてほしい。君さえいれば、他に何もいらない。だから、僕の永遠になってくれないか？ 💖 </p>
+        </div>
+      </div>
+
+      <div class="page">
+        <div class="front">
+          <img src="./4.png" alt="Img 1" />
+        </div>
+        <div class="back cover">
+          <h3>いつまでも愛している</h3>
+          <p>
+            <br /><a
+              href=""
+              target="_blank"
+              rel="nofollow"></a>
+
+            <br />
+          </p>
+        </div>
+      </div>
+    </div>
+
+
+    
+
+<script>
+  const flipBook = (elBook) => {
+    elBook.style.setProperty("--c", 0); // Set current page
+    elBook.querySelectorAll(".page").forEach((page, idx) => {
+      page.style.setProperty("--i", idx);
+      page.addEventListener("click", (evt) => {
+        if (evt.target.closest("a")) return;
+        const curr = evt.target.closest(".back") ? idx : idx + 1;
+        elBook.style.setProperty("--c", curr);
+      });
+    });
+  };
+  
+  document.querySelectorAll(".book").forEach(flipBook);
+  
+</script>
+ 
+  </body>
+</html>
+
